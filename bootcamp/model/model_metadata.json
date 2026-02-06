@@ -1,0 +1,17 @@
+{
+    "features": [
+        "login_success",
+        "failed_login_count",
+        "login_interval_sec",
+        "is_generic_password_attempt",
+        "login_hour_sin",
+        "login_hour_cos",
+        "hour_deviation",
+        "new_ip_flag",
+        "new_country_flag",
+        "country_frequency"
+    ],
+    "contamination": 0.02,
+    "description": "Isolation Forest for Account Takeover Detection",
+    "positive_class": "Anomaly = 1"
+}

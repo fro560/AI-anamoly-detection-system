@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Security Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="card">
+    <h2>Login Decision</h2>
+    <p id="score"></p>
+    <p id="status"></p>
+</div>
+
+<script>
+const result = JSON.parse(localStorage.getItem("risk"));
+
+document.getElementById("score").innerText =
+    "Anomaly Score: " + result.anomaly_score;
+
+document.getElementById("status").innerText =
+    result.flagged
+    ? "⚠️ High Risk Login Detected"
+    : "✅ Login Allowed";
+
+document.body.style.background =
+    result.flagged ? "#ffe6e6" : "#e6ffe6";
+</script>
+
+</body>
+</html>

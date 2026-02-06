@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Secure Login</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="card">
+    <h2>Login</h2>
+
+    <input id="user" placeholder="User ID">
+    <input id="ip" placeholder="IP Address">
+    <input id="country" placeholder="Country (US)">
+    <input id="hour" placeholder="Login Hour (0–23)">
+
+    <button onclick="login()">Login</button>
+
+    <p id="msg"></p>
+</div>
+
+<script>
+function login() {
+    fetch("/login", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+            user_id: document.getElementById("user").value,
+            ip_address: document.getElementById("ip").value,
+            country: document.getElementById("country").value,
+            login_hour: document.getElementById("hour").value
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        localStorage.setItem("risk", JSON.stringify(data));
+        window.location.href = "/dashboard";
+    });
+}
+</script>
+
+</body>
+</html>
